@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #0A0A0F;
+    --bg-2: #111118;
+    --bg-3: #16161F;
+    --bg-4: #1C1C28;
+    --card: #1A1A24;
+    --card-2: #20202E;
+    --border: #2A2A3E;
+    --border-2: #353550;
+    --text: #E8E8F0;
+    --text-2: #9999B8;
+    --text-3: #6666A0;
+    --accent: #6C63FF;
+    --accent-2: #8B85FF;
+    --accent-3: #3D35CC;
+    --success: #22C984;
+    --danger: #FF4D6A;
+    --warning: #FFB800;
+    --info: #00D4D4;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 4px; }
+
+  /* Input base */
+  input, textarea, select {
+    background: var(--bg-4);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+  }
+  input::placeholder, textarea::placeholder {
+    color: var(--text-3);
+  }
+}
+
+@layer components {
+  /* Card */
+  .card {
+    @apply bg-card border border-border rounded-card p-4;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-btn px-4 py-2 text-sm font-medium transition-all duration-150 cursor-pointer;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent-2 border-0;
+  }
+  .btn-secondary {
+    @apply btn bg-transparent text-text-2 border border-border hover:border-border-2 hover:text-text;
+  }
+  .btn-danger {
+    @apply btn bg-transparent text-danger border border-danger/30 hover:bg-danger/10;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-3d { @apply bg-accent/15 text-accent-2; }
+  .badge-2d { @apply bg-info/10 text-info; }
+  .badge-approved { @apply bg-success/10 text-success; }
+  .badge-pending { @apply bg-warning/10 text-warning; }
+  .badge-rejected { @apply bg-danger/10 text-danger; }
+  .badge-admin { @apply bg-danger/10 text-danger; }
+  .badge-user { @apply bg-accent/10 text-accent-2; }
+
+  /* Form field */
+  .field {
+    @apply flex flex-col gap-1;
+  }
+  .field-label {
+    @apply text-xs text-text-3 uppercase tracking-wide font-medium;
+  }
+  .field-input {
+    @apply w-full bg-bg-4 border border-border rounded-btn px-3 py-2 text-sm text-text placeholder-text-3 focus:border-accent outline-none transition-colors;
+  }
+
+  /* Table */
+  .data-table { @apply w-full border-collapse; }
+  .data-table th {
+    @apply text-xs text-text-3 uppercase tracking-wider px-3 py-2 text-left border-b border-border font-medium;
+  }
+  .data-table td { @apply px-3 py-2.5 border-b border-border/40 text-sm; }
+  .data-table tr:last-child td { @apply border-b-0; }
+  .data-table tbody tr:hover td { @apply bg-bg-4; }
+
+  /* Progress */
+  .progress { @apply h-1.5 bg-bg-4 rounded-full overflow-hidden; }
+  .progress-fill { @apply h-full rounded-full bg-gradient-to-r from-accent to-info transition-all; }
+}
