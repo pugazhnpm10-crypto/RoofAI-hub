@@ -62,6 +62,7 @@ export default function JobDetailPage() {
   const jobId = params?.jobId as string ?? "RF-2401";
   const qc = useQueryClient();
   const [comment, setComment] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("overhead");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { data: job = MOCK_JOB } = useQuery<Job>({
     queryKey: ["job", jobId],
@@ -86,7 +87,12 @@ export default function JobDetailPage() {
   const uploadMutation = useMutation({
     mutationFn: (files: File[]) => {
       console.log("Starting upload:", files);
-      return jobsApi.uploadFiles(jobId, files, "overhead");
+
+      return jobsApi.uploadFiles(
+        jobId,
+        files,
+        selectedCategory
+      );
     },
 
   onSuccess: () => {
@@ -153,12 +159,26 @@ return (
 
               <button
                 type="button"
-                onClick={() => fileInputRef.current?.click()}
+                onClick={() => {
+                  setSelectedCategory("overhead");
+                  fileInputRef.current?.click();
+                }}
                 className="btn-primary text-xs py-1.5"
               >
                 <Upload size={13} /> Upload
               </button>
 
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory("north");
+                  fileInputRef.current?.click();
+                }}
+                className="btn-secondary text-xs py-1.5"
+              >
+                Upload North
+              </button>
+              
               <button
                 type="button"
                 className="btn-secondary text-xs py-1.5"
