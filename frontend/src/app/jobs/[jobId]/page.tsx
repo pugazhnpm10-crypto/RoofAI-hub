@@ -2,9 +2,9 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useParams } from "next/navigation";
-import { Download, Edit, CheckSquare, MessageSquare, Star, ArrowLeft } from "lucide-react";
+import { Download, Edit, CheckSquare, MessageSquare, Star, ArrowLeft, Upload } from "lucide-react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { Topbar } from "@/components/layout/Topbar";
@@ -62,7 +62,7 @@ export default function JobDetailPage() {
   const jobId = params?.jobId as string ?? "RF-2401";
   const qc = useQueryClient();
   const [comment, setComment] = useState("");
-
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const { data: job = MOCK_JOB } = useQuery<Job>({
     queryKey: ["job", jobId],
     queryFn: () => jobsApi.get(jobId).then((r) => r.data),
@@ -83,8 +83,39 @@ export default function JobDetailPage() {
       toast.success("Comment added");
     },
   });
+  const uploadMutation = useMutation({
+    mutationFn: (files: File[]) => {
+      console.log("Starting upload:", files);
+      return jobsApi.uploadFiles(jobId, files, "overhead");
+    },
 
-  return (
+  onSuccess: () => {
+    console.log("Upload success");
+    toast.success("Files uploaded successfully");
+    qc.invalidateQueries({ queryKey: ["job", jobId] });
+  },
+
+  onError: (error) => {
+    console.error("Upload error:", error);
+    toast.error("Upload failed");
+  },
+});
+
+const handleUpload = (
+  e: React.ChangeEvent<HTMLInputElement>
+) => {
+  console.log("handleUpload fired");
+
+  if (!e.target.files?.length) {
+    console.log("No files selected");
+    return;
+  }
+
+  console.log("Selected files:", e.target.files);
+
+  uploadMutation.mutate(Array.from(e.target.files));
+};
+return (
     <div className="flex flex-col">
       <Topbar title="Job Detail" />
       <div className="p-5 space-y-4">
@@ -111,14 +142,54 @@ export default function JobDetailPage() {
               {job.client_name && <p className="text-xs text-text-3 mt-1">Client: {job.client_name}</p>}
             </div>
             <div className="flex gap-2">
-              <button className="btn-secondary text-xs py-1.5"><Edit size={13} />Edit</button>
-              <button className="btn-secondary text-xs py-1.5"><Download size={13} />Download</button>
-              <button className="btn-secondary text-xs py-1.5"><Star size={13} />Favorite</button>
-              <button className="btn-primary text-xs py-1.5"><CheckSquare size={13} />Approve QA</button>
-            </div>
-          </div>
-        </div>
 
+              <input
+                ref={fileInputRef}
+                type="file"
+                multiple
+                hidden
+                onChange={handleUpload}
+              />
+
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="btn-primary text-xs py-1.5"
+              >
+                <Upload size={13} /> Upload
+              </button>
+
+              <button
+                type="button"
+                className="btn-secondary text-xs py-1.5"
+              >
+                <Edit size={13} /> Edit
+              </button>
+
+              <button
+                type="button"
+                className="btn-secondary text-xs py-1.5"
+              >
+                <Download size={13} /> Download
+              </button>
+
+              <button
+                type="button"
+                className="btn-secondary text-xs py-1.5"
+              >
+                <Star size={13} /> Favorite
+              </button>
+
+              <button
+                type="button"
+                className="btn-primary text-xs py-1.5"
+              >
+                <CheckSquare size={13} /> Approve QA
+              </button>
+
+            </div>
+            </div>
+            </div>
         {/* NEWS Layout + Job Summary */}
         <div className="grid grid-cols-3 gap-4">
           <div className="col-span-2 card">
