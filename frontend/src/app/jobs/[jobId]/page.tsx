@@ -178,7 +178,40 @@ return (
               >
                 Upload North
               </button>
-              
+
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory("south");
+                  fileInputRef.current?.click();
+                }}
+                className="btn-secondary text-xs py-1.5"
+              >
+                Upload South
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory("east");
+                  fileInputRef.current?.click();
+                }}
+                className="btn-secondary text-xs py-1.5"
+              >
+                Upload East
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory("west");
+                  fileInputRef.current?.click();
+                }}
+                className="btn-secondary text-xs py-1.5"
+              >
+                Upload West
+              </button>
+
               <button
                 type="button"
                 className="btn-secondary text-xs py-1.5"
