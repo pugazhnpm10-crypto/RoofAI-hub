@@ -100,6 +100,7 @@ class JobService:
         q = select(Job).options(
             selectinload(Job.uploader),
             selectinload(Job.sales_rep),
+            selectinload(Job.files),
         )
 
         filters = []

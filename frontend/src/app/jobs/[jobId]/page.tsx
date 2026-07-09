@@ -143,7 +143,7 @@ return (
               </div>
               <h1 className="text-xl font-bold mb-1">{job.property_address}</h1>
               <p className="text-sm text-text-2">
-                Uploaded by {job.uploader_name} · {formatRelative(job.created_at)} · {job.image_count} images · {job.video_count} videos · {formatBytes(job.folder_size_bytes)}
+                Uploaded by {job.uploader_name} · {formatDateTime(job.created_at)} · {job.image_count} images · {job.video_count} videos · {formatBytes(job.folder_size_bytes)}
               </p>
               {job.client_name && <p className="text-xs text-text-3 mt-1">Client: {job.client_name}</p>}
             </div>

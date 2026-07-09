@@ -168,6 +168,7 @@ class JobRead(BaseModel):
     document_count: int
     folder_size_bytes: int
     availability: JobAvailability
+    files: list[JobFileRead] = []
     uploader_id: int
     uploader_name: str
     created_at: datetime
@@ -218,6 +219,12 @@ class JobRead(BaseModel):
                 height=job.has_height,
                 qa=job.has_qa,
             ),
+
+            files=[
+                JobFileRead.model_validate(f)
+                for f in job.files
+            ],
+
             uploader_id=job.uploader_id,
             uploader_name=job.uploader.full_name if job.uploader else "Unknown",
             created_at=job.created_at,
