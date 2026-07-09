@@ -240,6 +240,39 @@ return (
                 <CheckSquare size={13} /> Approve QA
               </button>
 
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory("before");
+                  fileInputRef.current?.click();
+                }}
+                className="btn-secondary text-xs py-1.5"
+              >
+                Upload Before
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory("after");
+                  fileInputRef.current?.click();
+                }}
+                className="btn-secondary text-xs py-1.5"
+              >
+                Upload After
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory("3d_viewer");
+                  fileInputRef.current?.click();
+                }}
+                className="btn-secondary text-xs py-1.5"
+              >
+                Upload 3D View
+              </button>
+
             </div>
             </div>
             </div>
