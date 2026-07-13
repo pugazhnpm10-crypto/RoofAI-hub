@@ -97,12 +97,16 @@ export interface Job {
   video_count: number;
   document_count: number;
   folder_size_bytes: number;
+
+  files?: JobFile[];
+
   availability: JobAvailability;
+
   uploader_id: number;
-  uploader_name: string;
-  created_at: string;
-  updated_at: string;
-}
+    uploader_name: string;
+    created_at: string;
+    updated_at: string;
+  }
 
 export interface JobListResponse {
   items: Job[];
@@ -239,4 +243,18 @@ export interface UploadFile {
   status: UploadStatus;
   progress: number;
   error: string | null;
+}
+
+export interface JobFile {
+  id: number;
+  original_filename: string;
+  stored_path: string;
+  thumbnail_path: string | null;
+  category: string;
+  mime_type: string;
+}
+
+export interface Job {
+  ...
+  files?: JobFile[];
 }

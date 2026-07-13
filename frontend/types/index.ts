@@ -63,45 +63,14 @@ export interface DuplicateJobInfo {
   created_at: string;
 }
 
-export interface Job {
+export interface JobFile {
   id: number;
-  job_id: string;
-  property_address: string;
-  client_name: string | null;
-  notes: string | null;
-  tags: string | null;
-  job_type: JobType;
-  difficulty: JobDifficulty;
-  qa_status: QAStatus;
-
-  // Customer Information
-  customer_email: string | null;
-  customer_phone: string | null;
-
-  // Property Information
-  property_type: PropertyType;
-  lot_size_sqft: number | null;
-
-  // Roof Information
-  roof_type: RoofType;
-  roof_age_years: number | null;
-  stories: number | null;
-
-  // Sales Rep / Priority / Status
-  sales_rep_id: number | null;
-  sales_rep_name: string | null;
-  priority: JobPriority;
-  job_status: JobStatus;
-
-  image_count: number;
-  video_count: number;
-  document_count: number;
-  folder_size_bytes: number;
-  availability: JobAvailability;
-  uploader_id: number;
-  uploader_name: string;
-  created_at: string;
-  updated_at: string;
+  original_filename: string;
+  stored_path: string;
+  thumbnail_path: string | null;
+  category: string;
+  mime_type: string;
+  size_bytes: number;
 }
 
 export interface JobListResponse {

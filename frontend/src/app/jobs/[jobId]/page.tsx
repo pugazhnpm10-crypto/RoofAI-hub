@@ -279,7 +279,11 @@ return (
         {/* NEWS Layout + Job Summary */}
         <div className="grid grid-cols-3 gap-4">
           <div className="col-span-2 card">
-            <NewsLayout availability={job.availability} jobId={job.job_id} />
+            <NewsLayout
+              availability={job.availability}
+              files={job.files}
+              jobId={job.job_id}
+            />
           </div>
           <div className="card space-y-4">
             <div>

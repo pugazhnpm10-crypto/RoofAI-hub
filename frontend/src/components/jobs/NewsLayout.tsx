@@ -5,6 +5,7 @@ import type { JobAvailability } from "@/types";
 
 interface NewsLayoutProps {
   availability: JobAvailability;
+  files?: JobFile[];
   jobId: string;
 }
 
@@ -12,10 +13,17 @@ interface CellProps {
   label: string;
   direction: string;
   available: boolean;
+  thumbnail?: string | null;
   isCenter?: boolean;
 }
 
-function Cell({ label, direction, available, isCenter }: CellProps) {
+function Cell({
+  label,
+  direction,
+  available,
+  thumbnail,
+  isCenter,
+}: CellProps) {
   const icons: Record<string, string> = {
     N: "⬆", E: "➡", W: "⬅", S: "⬇", OH: "🔝",
   };
@@ -31,7 +39,15 @@ function Cell({ label, direction, available, isCenter }: CellProps) {
         ${!isCenter && available ? "" : ""}
       `}
     >
-      <span className="text-xl">{icons[direction]}</span>
+      {thumbnail ? (
+        <img
+          src={thumbnail}
+          alt={label}
+          className="w-full h-16 object-cover rounded-lg"
+        />
+      ) : (
+        <span className="text-xl">{icons[direction]}</span>
+      )}
       <span className={`text-[11px] font-semibold uppercase tracking-wider ${
         isCenter ? "text-accent-2" : available ? "text-text" : "text-danger"
       }`}>
@@ -44,24 +60,61 @@ function Cell({ label, direction, available, isCenter }: CellProps) {
   );
 }
 
-export function NewsLayout({ availability }: NewsLayoutProps) {
+export function NewsLayout({ availability, files }: NewsLayoutProps) {
+
+  const getThumbnail = (category: string) => {
+    const file = files?.find((f) => f.category === category);
+
+    if (!file) return null;
+
+    return `http://localhost:8000/files/${
+      file.thumbnail_path ?? file.stored_path
+    }`;
+  };
+
   return (
     <div>
       <h3 className="text-sm font-semibold mb-3">NEWS Layout — Directional Views</h3>
       <div className="grid grid-cols-3 gap-2">
         {/* Row 1: empty, North, empty */}
         <div />
-        <Cell label="North" direction="N" available={availability.north} />
+        <Cell
+          label="North"
+          direction="N"
+          available={availability.north}
+          thumbnail={getThumbnail("north")}
+        />
         <div />
 
         {/* Row 2: West, Overhead, East */}
-        <Cell label="West" direction="W" available={availability.west} />
-        <Cell label="Overhead" direction="OH" available={availability.overhead} isCenter />
-        <Cell label="East" direction="E" available={availability.east} />
+        <Cell
+          label="West"
+          direction="W"
+          available={availability.west}
+          thumbnail={getThumbnail("west")}
+        />
+        <Cell
+          label="Overhead"
+          direction="OH"
+          available={availability.overhead}
+          thumbnail={getThumbnail("overhead")}
+          isCenter
+        />
+        <Cell
+          label="East"
+          direction="E"
+          available={availability.east}
+          thumbnail={getThumbnail("east")}
+        />
 
         {/* Row 3: empty, South, empty */}
         <div />
-        <Cell label="South" direction="S" available={availability.south} />
+        <Cell
+          label="South"
+          direction="S"
+          available={availability.south}
+          thumbnail={getThumbnail("south")}
+        />
         <div />
       </div>
     </div>
